@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kiugu!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            padding: 1.5rem 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-family: 'Racing Sans One', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(to right, #ffd700, #ff8c00, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            color: #ffd700;
+        }
+        
+        .sports-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        
+        .sport-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 300px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sport-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .triathlon { color: #4da6ff; }
+        .cycling { color: #ff6b6b; }
+        .football { color: #32cd32; }
+        
+        .sport-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .sport-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #f0f0f0;
+        }
+        
+        .message-section {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+        
+        .message-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: #ffd700;
+            letter-spacing: 2px;
+        }
+        
+        .birthday-message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .birthday-message::before, .birthday-message::after {
+            content: """;
+            font-size: 3rem;
+            color: #ffd700;
+            position: absolute;
+        }
+        
+        .birthday-message::before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .birthday-message::after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .blessing {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-top: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        footer {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .signature {
+            font-family: 'Racing Sans One', cursive;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.8rem; }
+            .sports-container { flex-direction: column; align-items: center; }
+            .sport-card { width: 100%; max-width: 350px; }
+            .birthday-message { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti for celebration effect -->
+    <div class="confetti-container"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Birthday Kiugu!</h1>
+            <div class="subtitle">Celebrating Your Passion for Sports</div>
+        </header>
+        
+        <div class="sports-container">
+            <div class="sport-card">
+                <div class="sport-icon triathlon">
+                    <i class="fas fa-swimmer"></i>
+                    <i class="fas fa-biking"></i>
+                    <i class="fas fa-running"></i>
+                </div>
+                <h2 class="sport-title">Triathlon</h2>
+                <p class="sport-desc">Wishing you endurance and strength in all your races. May every stroke, pedal, and stride bring you closer to your goals!</p>
+            </div>
+            
+            <div class="sport-card">
+                <div class="sport-icon cycling">
+                    <i class="fas fa-bicycle"></i>
+                </div>
+                <h2 class="sport-title">Cycling</h2>
+                <p class="sport-desc">May your wheels always roll smoothly and the wind be at your back. Keep conquering those hills and enjoying the ride!</p>
+            </div>
+            
+            <div class="sport-card">
+                <div class="sport-icon football">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h2 class="sport-title">Football</h2>
+                <p class="sport-desc">Wishing you precision in every pass, power in every shot, and the thrill of victory in every match!</p>
+            </div>
+        </div>
+        
+        <div class="message-section">
+            <h2 class="message-title">Birthday Wishes</h2>
+            <p class="birthday-message">Kiugu, on your special day, we celebrate your passion for sports and your incredible spirit! Just like in triathlon, may you swim through life's challenges with grace, cycle through opportunities with determination, and run toward your dreams with unstoppable energy. Your dedication to cycling inspires us all to keep pedaling forward, and your love for football reminds us that teamwork makes the dream work.</p>
+            <p class="blessing">May this year bring you personal bests, unforgettable victories, and endless joy!</p>
+        </div>
+        
+        <footer>
+            <p>Wishing you the happiest of birthdays filled with love, laughter, and athletic achievements!</p>
+            <div class="signature">Your Friends & Family</div>
+        </footer>
+    </div>
+
+    <script>
+        // Create confetti effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const confettiContainer = document.querySelector('.confetti-container');
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff8c00'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                confettiContainer.appendChild(confetti);
+            }
+            
+            // Add fireworks effect on click
+            document.body.addEventListener('click', function(e) {
+                createFirework(e.clientX, e.clientY);
+            });
+            
+            function createFirework(x, y) {
+                const particles = 30;
+                const firework = document.createElement('div');
+                firework.style.position = 'fixed';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.pointerEvents = 'none';
+                firework.style.zIndex = '1000';
+                document.body.appendChild(firework);
+                
+                for (let i = 0; i < particles; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'absolute';
+                    particle.style.width = '5px';
+                    particle.style.height = '5px';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.borderRadius = '50%';
+                    particle.style.opacity = '0.8';
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 50 + 30;
+                    const duration = Math.random() * 1000 + 500;
+                    
+                    const animation = particle.animate([
+                        { transform: 'translate(0, 0) scale(1)', opacity: 0.8 },
+                        { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0, .9, .57, 1)',
+                        fill: 'forwards'
+                    });
+                    
+                    firework.appendChild(particle);
+                    
+                    animation.onfinish = () => {
+                        particle.remove();
+                    };
+                }
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
